@@ -54,4 +54,11 @@ const PostContext = createContext();
     )
 }
 
-export {PostContext,PostProvider};
+// creating custom hook
+function usePosts(){
+  const context =  useContext(PostContext);
+  return context;
+}
+
+// export {PostContext,PostProvider};
+export {PostProvider,usePosts}
