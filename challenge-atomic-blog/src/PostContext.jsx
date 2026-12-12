@@ -11,10 +11,8 @@ function createRandomPost(){
 //1.CREATE A CONTEXT
 const PostContext = createContext();
 
-{/* //3.CONSUMING CONTEXT VALUE
-  const {onClearPosts} = useContext(PostContext); */}
-
-export default function PostProvider() {
+  // Refractoring everything in this provider compoenent
+ function PostProvider({children}) {
      const [posts, setPosts] = useState(function(){
     return Array.from({length:30}, ()=> createRandomPost())
   });
@@ -43,13 +41,17 @@ export default function PostProvider() {
   }
     return (
        //2.PROVIDE VALUE TO CHILD COMPONENTS
-    <PostContext.Provider value={{
+    <PostContext.Provider
+     value={{
       posts:searchedPosts(),
       onAddPost:handleAddPost,
       onClearPosts:handleClearPosts,
       searchQuery,
       setSearchQuery
-    }}> </PostContext.Provider>
+    }}>
+    {children}
+     </PostContext.Provider>
     )
 }
 
+export {PostContext,PostProvider};
