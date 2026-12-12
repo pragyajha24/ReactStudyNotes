@@ -57,6 +57,8 @@ const PostContext = createContext();
 // creating custom hook
 function usePosts(){
   const context =  useContext(PostContext);
+  // so context in not accessed under App function component, as it only provides the value to its children components, so under the Provider.
+  if (context === undefined) throw new Error('PostContext was used outside of the PostProvider')
   return context;
 }
 
