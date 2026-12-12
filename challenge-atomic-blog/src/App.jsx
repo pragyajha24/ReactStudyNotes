@@ -8,40 +8,40 @@ function createRandomPost(){
   }
 }
 
-//1.CREATE A CONTEXT
-const PostContext = createContext();
+// //1.CREATE A CONTEXT
+// const PostContext = createContext();
 
 export default function App(){
   //this callback function only runs at initial render, function under useState
-  const [posts, setPosts] = useState(function(){
-    return Array.from({length:30}, ()=> createRandomPost())
-  });
+  // const [posts, setPosts] = useState(function(){
+  //   return Array.from({length:30}, ()=> createRandomPost())
+  // });
 
-  // for input field
-  const [searchQuery,setSearchQuery] = useState("");
+  // // for input field
+  // const [searchQuery,setSearchQuery] = useState("");
 
-  //dark-light mode
-  const [isFakeDark , setIsFakeDark] = useState(false);
+  // //dark-light mode
+   const [isFakeDark , setIsFakeDark] = useState(false);
 
-  //Derived state. These are the posts that will actually be displayed
-  //here post are filtered by the searchQuery that we can type
-  function searchedPosts(){
-    return searchQuery.length > 0 ? posts.filter(function(post){
-      return `${post.title} ${post.body}`.toLowerCase().includes(searchQuery.toLowerCase())
-    }) : posts;
-  }
+  // //Derived state. These are the posts that will actually be displayed
+  // //here post are filtered by the searchQuery that we can type
+  // function searchedPosts(){
+  //   return searchQuery.length > 0 ? posts.filter(function(post){
+  //     return `${post.title} ${post.body}`.toLowerCase().includes(searchQuery.toLowerCase())
+  //   }) : posts;
+  // }
   
-  //event handler function to add a new post
-  function handleAddPost(post){
-    setPosts(function(posts){
-      return [post,...posts]
-    })
-  }
+  // //event handler function to add a new post
+  // function handleAddPost(post){
+  //   setPosts(function(posts){
+  //     return [post,...posts]
+  //   })
+  // }
 
-  //event handler function to clear post
-  function handleClearPosts(){
-    setPosts([]);
-  }
+  // //event handler function to clear post
+  // function handleClearPosts(){
+  //   setPosts([]);
+  // }
 
 
 // Whenever `isFakeDark` changes, we toggle the `fake-dark-mode` class on the HTML element (see in "Elements" dev tool).
@@ -51,14 +51,14 @@ export default function App(){
   }, [isFakeDark])
 
   return (
-    //2.PROVIDE VALUE TO CHILD COMPONENTS
-    <PostContext.Provider value={{
-      posts:searchedPosts(),
-      onAddPost:handleAddPost,
-      onClearPosts:handleClearPosts,
-      searchQuery,
-      setSearchQuery
-    }}> 
+    // //2.PROVIDE VALUE TO CHILD COMPONENTS
+    // <PostContext.Provider value={{
+    //   posts:searchedPosts(),
+    //   onAddPost:handleAddPost,
+    //   onClearPosts:handleClearPosts,
+    //   searchQuery,
+    //   setSearchQuery
+    // }}> 
     <section>
       <button 
         onClick={() => setIsFakeDark((isFakeDark) =>     !isFakeDark)} className="btn-fake-dark-mode">
@@ -71,14 +71,14 @@ export default function App(){
     <Archive  />
     <Footer />
     </section>
-    </PostContext.Provider>
+    //</PostContext.Provider>
   )
 }
 
 function Header(){
 
-  //3.CONSUMING CONTEXT VALUE
-  const {onClearPosts} = useContext(PostContext);
+  // //3.CONSUMING CONTEXT VALUE
+  // const {onClearPosts} = useContext(PostContext);
   return (
     <header> 
     <h1> <span>⚛️</span>The Atomic Blog </h1>
