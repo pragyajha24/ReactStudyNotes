@@ -26,17 +26,11 @@ export default function App() {
           <Route path="app" element={<AppLayout />}>
             {/* nested routes under /app */}
             <Route index element={<Navigate replace to="cities" />} />
-            <Route
-              path="cities"
-              element={<CityList cities={cities} isLoading={isLoading} />}
-            />
+            <Route path="cities" element={<CityList />} />
 
             <Route path="cities/:id" element={<City />} />
 
-            <Route
-              path="countries"
-              element={<CountryList cities={cities} isLoading={isLoading} />}
-            />
+            <Route path="countries" element={<CountryList />} />
             <Route path="form" element={<Form />} />
           </Route>
 
