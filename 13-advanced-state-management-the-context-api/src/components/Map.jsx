@@ -8,7 +8,7 @@ export default function Map() {
   const navigate = useNavigate();
 
   // reading the cities state
-  const { cities } = useCities();
+  const { cities, flagEmojiToPNG } = useCities();
 
   const [mapPosition, setMapPosition] = useState([40, 0]);
 
@@ -16,20 +16,6 @@ export default function Map() {
 
   const lat = searchParams.get("lat");
   const lng = searchParams.get("lng");
-
-  const flagEmojiToPNG = function (flag) {
-    let countryCode = Array.from(flag, function (codeUnit) {
-      return codeUnit.codePointAt();
-    })
-      .map(function (char) {
-        return String.fromCharCode(char - 127397).toLowerCase();
-      })
-      .join("");
-
-    return (
-      <img src={`https://flagcdn.com/24x18/${countryCode}.png`} alt="flag" />
-    );
-  };
 
   return (
     <div className={styles.mapContainer} onClick={() => navigate("form")}>

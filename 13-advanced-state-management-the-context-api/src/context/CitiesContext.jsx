@@ -45,6 +45,21 @@ function CitiesProvider({ children }) {
     }
   }
 
+  // to show flag emoji
+  function flagEmojiToPNG(flag) {
+    let countryCode = Array.from(flag, function (codeUnit) {
+      return codeUnit.codePointAt();
+    })
+      .map(function (char) {
+        return String.fromCharCode(char - 127397).toLowerCase();
+      })
+      .join("");
+
+    return (
+      <img src={`https://flagcdn.com/24x18/${countryCode}.png`} alt="flag" />
+    );
+  }
+
   return (
     <CitiesContext.Provider
       value={{
@@ -52,6 +67,7 @@ function CitiesProvider({ children }) {
         isLoading,
         currentCity,
         getCity,
+        flagEmojiToPNG,
       }}
     >
       {children}
