@@ -1,12 +1,17 @@
 import { useSearchParams, useNavigate } from "react-router-dom";
 import styles from "./Map.module.css";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
 import { useEffect, useState } from "react";
 import { useCities } from "../context/CitiesContext";
 
 export default function Map() {
-  const navigate = useNavigate();
-
   // reading the cities state
   const { cities, flagEmojiToPNG } = useCities();
 
@@ -18,7 +23,7 @@ export default function Map() {
   const mapLng = Number(searchParams.get("lng"));
 
   // synchronizing mapPosition state with current mapLat and mapLng as it comes from the URL,
-  //and that value will then be remembered even as we move back in cty list when the latitude and longitude then disapper from the URL (so it remembers the city coordinates until we click on another city)
+  //and that value will then be remembered even as we move back in city list when the latitude and longitude then disapper from the URL (so it remembers the city coordinates until we click on another city)
   useEffect(
     function () {
       if (mapLat && mapLng) setMapPosition([mapLat, mapLng]);
@@ -27,7 +32,7 @@ export default function Map() {
   );
 
   return (
-    <div className={styles.mapContainer} onClick={() => navigate("form")}>
+    <div className={styles.mapContainer}>
       <MapContainer
         center={mapPosition}
         zoom={7}
@@ -52,6 +57,7 @@ export default function Map() {
           );
         })}
         <ChangeCenter position={mapPosition} />
+        <DetectClick />
       </MapContainer>
     </div>
   );
@@ -62,4 +68,14 @@ function ChangeCenter({ position }) {
   map.setView(position);
 
   return null;
+}
+
+function DetectClick() {
+  const navigate = useNavigate();
+
+  useMapEvents({
+    click: (e) => {
+      navigate(`form?lat=${e.latlng.lat}$lng=${e.latlng.lng}`);
+    },
+  });
 }
