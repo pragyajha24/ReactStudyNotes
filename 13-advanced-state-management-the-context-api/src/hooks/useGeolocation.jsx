@@ -6,7 +6,7 @@ export function useGeolocation(defaultPositon = null) {
   const [error, setError] = useState(null);
 
   function getPosition() {
-    if (!navigation.geolocation)
+    if (!navigator.geolocation)
       return setError("Your browser does not support geolocation");
 
     setIsLoading(true);
