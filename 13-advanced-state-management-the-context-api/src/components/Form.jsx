@@ -12,6 +12,7 @@ import { useUrlPosition } from "../hooks/useUrlPosition";
 import { useCities } from "../context/CitiesContext";
 import Message from "./Message.jsx";
 import Spinner from "./Spinner.jsx";
+import { useNavigate } from "react-router-dom";
 
 export function convertToEmoji(countryCode) {
   const codePoints = countryCode
@@ -26,6 +27,8 @@ const BASE_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
 function Form() {
   const [lat, lng] = useUrlPosition();
   // console.log(lat,lng);
+
+  const navigate = useNavigate();
 
   const { flagEmojiToPNG, createCity, isLoading } = useCities();
 
@@ -78,7 +81,7 @@ function Form() {
 
   if (geocodingError) return <Message message={geocodingError} />;
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (!cityName || !date) return;
@@ -92,7 +95,9 @@ function Form() {
       position: { lat, lng },
     };
     // console.log(newCity);
-    createCity(newCity);
+
+    await createCity(newCity);
+    navigate("/app/cities");
   }
 
   return (

@@ -95,6 +95,18 @@
         "lng": 5.077950881250106
       },
       "id": "S0UsW6qYGJU"
+    },
+    {
+      "cityName": "Delhi",
+      "country": "India",
+      "emoji": "🇮🇳",
+      "date": "2026-12-27T17:05:15.727Z",
+      "notes": "my hometown",
+      "position": {
+        "lat": 28.65203063036226,
+        "lng": 77.28005055987914
+      },
+      "id": "TQbcsOXlgH8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
