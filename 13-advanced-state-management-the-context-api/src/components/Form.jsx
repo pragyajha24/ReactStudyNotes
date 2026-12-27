@@ -1,11 +1,11 @@
 // "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=0&longitude=0"
 
-import { useState , useEffect} from "react";
+import { useState, useEffect } from "react";
 
 import styles from "./Form.module.css";
 import Button from "./Button.jsx";
 import BackButton from "./BackButton.jsx";
-import {useUrlPosition} from "../hooks/useUrlPosition";
+import { useUrlPosition } from "../hooks/useUrlPosition";
 import { useCities } from "../context/CitiesContext";
 import Message from "./Message.jsx";
 import Spinner from "./Spinner.jsx";
@@ -21,56 +21,60 @@ export function convertToEmoji(countryCode) {
 const BASE_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
 
 function Form() {
-
-  const [lat,lng] = useUrlPosition();
+  const [lat, lng] = useUrlPosition();
   // console.log(lat,lng);
 
-  const {flagEmojiToPNG} = useCities();
- 
+  const { flagEmojiToPNG } = useCities();
+
   const [cityName, setCityName] = useState("");
   const [country, setCountry] = useState("");
   const [date, setDate] = useState(new Date());
   const [notes, setNotes] = useState("");
-  const [isLoadingGeoCoding,setIsLoadingGeoCoding] = useState(false);
-  const [ emoji,setEmoji ] = useState("");
-  const [geocodingError,setGeocodingError] = useState("");
+  const [isLoadingGeoCoding, setIsLoadingGeoCoding] = useState(false);
+  const [emoji, setEmoji] = useState("");
+  const [geocodingError, setGeocodingError] = useState("");
 
+  useEffect(
+    function () {
+      if (!lat && !lng) return;
 
-  useEffect(function()  {
-   async function fetchCityData(){
-    try{
-      setIsLoadingGeoCoding(true);
-      setGeocodingError("");
+      async function fetchCityData() {
+        try {
+          setIsLoadingGeoCoding(true);
+          setGeocodingError("");
 
-      const res = await fetch(
-        `${BASE_URL}?latitude=${lat}&longitude=${lng}`);
-      const data = await res.json();
-      console.log(data);
+          const res = await fetch(
+            `${BASE_URL}?latitude=${lat}&longitude=${lng}`,
+          );
+          const data = await res.json();
+          console.log(data);
 
-      if (!data.countryCode) 
-        throw new Error (
-        "That doesn't seem to be city.Click somewhere else.")
+          if (!data.countryCode)
+            throw new Error(
+              "That doesn't seem to be city.Click somewhere else.",
+            );
 
-      setCityName(data.city || data.locality || "");
-      setCityName(data.countryName);
-      setEmoji(convertToEmoji(data.countryCode));
-    } catch(err){
-       setGeocodingError(err.message);
-    } finally{
-       setIsLoadingGeoCoding(false)
-    }
-   }
+          setCityName(data.city || data.locality || "");
+          setCityName(data.countryName);
+          setEmoji(convertToEmoji(data.countryCode));
+        } catch (err) {
+          setGeocodingError(err.message);
+        } finally {
+          setIsLoadingGeoCoding(false);
+        }
+      }
 
-   fetchCityData();
-  }, 
-   [lat,lng]
+      fetchCityData();
+    },
+    [lat, lng],
   );
 
-  if(isLoadingGeoCoding) return <Spinner />
+  if (isLoadingGeoCoding) return <Spinner />;
 
-  if(geocodingError) return <Message
-   message={geocodingError} />
-  
+  if (!lat & !lng) return <Message message="Start by clicking on the map" />;
+
+  if (geocodingError) return <Message message={geocodingError} />;
+
   return (
     <form className={styles.form}>
       <div className={styles.row}>
