@@ -26,6 +26,7 @@ export default function Map() {
   } = useGeolocation();
 
   const [mapLat,mapLng] = useUrlPosition();
+ 
 
   // synchronizing mapPosition state with current mapLat and mapLng as it comes from the URL,
   //and that value will then be remembered even as we move back in city list when the latitude and longitude then disapper from the URL (so it remembers the city coordinates until we click on another city)
@@ -94,7 +95,7 @@ function DetectClick() {
 
   useMapEvents({
     click: (e) => {
-      navigate(`form?lat=${e.latlng.lat}$lng=${e.latlng.lng}`);
+      navigate(`form?lat=${e.latlng.lat}&lng=${e.latlng.lng}`);
     },
   });
 }
