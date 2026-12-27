@@ -27,7 +27,7 @@ function Form() {
   const [lat, lng] = useUrlPosition();
   // console.log(lat,lng);
 
-  const { flagEmojiToPNG } = useCities();
+  const { flagEmojiToPNG, createCity, isLoading } = useCities();
 
   const [cityName, setCityName] = useState("");
   const [country, setCountry] = useState("");
@@ -91,11 +91,15 @@ function Form() {
       notes,
       position: { lat, lng },
     };
-    console.log(newCity);
+    // console.log(newCity);
+    createCity(newCity);
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form
+      className={`${styles.form} ${isLoading ? styles.loading : ""}`}
+      onSubmit={handleSubmit}
+    >
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
         <input

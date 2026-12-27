@@ -10,7 +10,7 @@
         "lat": 38.727881642324164,
         "lng": -9.140900099907554
       },
-      "id": 73930385
+      "id": "73930385"
     },
     {
       "cityName": "Madrid",
@@ -22,7 +22,7 @@
         "lat": 40.46635901755316,
         "lng": -3.7133789062500004
       },
-      "id": 17806751
+      "id": "17806751"
     },
     {
       "cityName": "Berlin",
@@ -34,7 +34,68 @@
         "lat": 52.53586782505711,
         "lng": 13.376933665713324
       },
-      "id": 98443197
+      "id": "98443197"
+    },
+    {
+      "cityName": "Inverness",
+      "country": "United Kingdom of Great Britain and Northern Ireland",
+      "emoji": "🇬🇧",
+      "date": "2026-12-27T16:45:25.748Z",
+      "notes": "went to outlander location",
+      "position": {
+        "lat": 57.431979873384215,
+        "lng": -4.218750000000001
+      },
+      "id": "Vdlv9C-FpZE"
+    },
+    {
+      "cityName": "London",
+      "country": "United Kingdom of Great Britain and Northern Ireland",
+      "emoji": "🇬🇧",
+      "date": "2026-12-27T16:46:43.624Z",
+      "notes": "for concert\n",
+      "position": {
+        "lat": 51.39920565355378,
+        "lng": -0.08379487983851465
+      },
+      "id": "4Bfcl5yuRlE"
+    },
+    {
+      "cityName": "Torremocha del Pinar",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "2026-12-27T16:53:08.090Z",
+      "notes": "hwjj",
+      "position": {
+        "lat": 40.88029480552824,
+        "lng": -2.0874023437500004
+      },
+      "id": "Fv5LMyoCFL0"
+    },
+    {
+      "cityName": "Entracque",
+      "country": "Italy",
+      "emoji": "🇮🇹",
+      "date": "2026-12-27T16:53:42.258Z",
+      "notes": "italy lets g",
+      "position": {
+        "lat": 44.15068115978094,
+        "lng": 7.470703125000001
+      },
+      "id": "ZUPG5DB9AyQ"
+    },
+    {
+      "cityName": "Gemeente Edam-Volendam",
+      "country": "Netherlands",
+      "emoji": "🇳🇱",
+      "date": "2026-12-27T16:59:34.455Z",
+      "notes": "just like that",
+      "position": {
+        "lat": 52.496159531097106,
+        "lng": 5.077950881250106
+      },
+      "id": "S0UsW6qYGJU"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -45,6 +45,28 @@ function CitiesProvider({ children }) {
     }
   }
 
+  async function createCity(newCity) {
+    try {
+      setIsLoading(true);
+      const res = await fetch(`${BASE_URL}/cities`, {
+        method: "POST",
+        body: JSON.stringify(newCity),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const data = await res.json();
+
+      setCities(function (cities) {
+        return [...cities, data];
+      });
+    } catch {
+      alert("There was an error loading data...");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   // to show flag emoji
   function flagEmojiToPNG(flag) {
     let countryCode = Array.from(flag, function (codeUnit) {
@@ -68,6 +90,7 @@ function CitiesProvider({ children }) {
         currentCity,
         getCity,
         flagEmojiToPNG,
+        createCity,
       }}
     >
       {children}
