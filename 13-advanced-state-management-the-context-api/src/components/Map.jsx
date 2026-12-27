@@ -11,21 +11,21 @@ import {
 import { useEffect, useState } from "react";
 import { useCities } from "../context/CitiesContext";
 import { useGeolocation } from "../hooks/useGeolocation";
+import {useUrlPosition} from "../hooks/useUrlPosition";
 import Button from "./Button";
 
 export default function Map() {
   // reading the cities state
   const { cities, flagEmojiToPNG } = useCities();
   const [mapPosition, setMapPosition] = useState([40, 0]);
-  const [searchParams, setSearchParams] = useSearchParams();
+ 
   const {
     isLoading: isLoadingPosition,
     position: geolocationPosition,
     getPosition,
   } = useGeolocation();
 
-  const mapLat = Number(searchParams.get("lat"));
-  const mapLng = Number(searchParams.get("lng"));
+  const [mapLat,mapLng] = useUrlPosition();
 
   // synchronizing mapPosition state with current mapLat and mapLng as it comes from the URL,
   //and that value will then be remembered even as we move back in city list when the latitude and longitude then disapper from the URL (so it remembers the city coordinates until we click on another city)
