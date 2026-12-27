@@ -13,18 +13,6 @@
       "id": "73930385"
     },
     {
-      "cityName": "Madrid",
-      "country": "Spain",
-      "emoji": "🇪🇸",
-      "date": "2027-07-15T08:22:53.976Z",
-      "notes": "",
-      "position": {
-        "lat": 40.46635901755316,
-        "lng": -3.7133789062500004
-      },
-      "id": "17806751"
-    },
-    {
       "cityName": "Berlin",
       "country": "Germany",
       "emoji": "🇩🇪",
@@ -61,42 +49,6 @@
       "id": "4Bfcl5yuRlE"
     },
     {
-      "cityName": "Torremocha del Pinar",
-      "country": "Spain",
-      "emoji": "🇪🇸",
-      "date": "2026-12-27T16:53:08.090Z",
-      "notes": "hwjj",
-      "position": {
-        "lat": 40.88029480552824,
-        "lng": -2.0874023437500004
-      },
-      "id": "Fv5LMyoCFL0"
-    },
-    {
-      "cityName": "Entracque",
-      "country": "Italy",
-      "emoji": "🇮🇹",
-      "date": "2026-12-27T16:53:42.258Z",
-      "notes": "italy lets g",
-      "position": {
-        "lat": 44.15068115978094,
-        "lng": 7.470703125000001
-      },
-      "id": "ZUPG5DB9AyQ"
-    },
-    {
-      "cityName": "Gemeente Edam-Volendam",
-      "country": "Netherlands",
-      "emoji": "🇳🇱",
-      "date": "2026-12-27T16:59:34.455Z",
-      "notes": "just like that",
-      "position": {
-        "lat": 52.496159531097106,
-        "lng": 5.077950881250106
-      },
-      "id": "S0UsW6qYGJU"
-    },
-    {
       "cityName": "Delhi",
       "country": "India",
       "emoji": "🇮🇳",
@@ -107,6 +59,18 @@
         "lng": 77.28005055987914
       },
       "id": "TQbcsOXlgH8"
+    },
+    {
+      "cityName": "Seoul",
+      "country": "Korea",
+      "emoji": "🇰🇷",
+      "date": "2026-12-27T19:09:30.847Z",
+      "notes": "great trip ",
+      "position": {
+        "lat": 37.59682400108367,
+        "lng": 126.93819679952966
+      },
+      "id": "eDe17v8_iso"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
